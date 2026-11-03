@@ -1,249 +1,331 @@
-<img src="images/hero.png" alt="현답. 개떡같이 물어도, 찰떡같이 답해드립니다. 현대 부트캠프 AI서비스개발과정 3팀" width="100%" />
+# 현답 — 다중 기업 문서 검색 플랫폼
 
-<br>
+기업별 업무 문서를 업로드하고, 접근 가능한 문서를 검색해 근거 기반 답변과 요약을 제공하는 팀 프로젝트입니다.
 
-<img src="images/h_team.png" alt="우리 팀은요" width="100%" />
+이 저장소는 [팀 프로젝트 원본](https://github.com/paul8004-lee/Hyundap)을 포크하여 **제가 담당한 DB 설계·저장 계층과 검증·개선 과정을 정리한 개인 저장소**입니다.
 
-## 우문현답, 우리들의 거친 문제도 현대의 답으로
-
-검색할 때마다 완벽한 질문을 던질 수는 없습니다.
-현답은 거친 질문에도 **회사 문서에 근거한 답**을 찾아 주는 AI 문서 검색 플랫폼을 만든 팀입니다.
-
-<br>
-
-<img src="images/h_members.png" alt="MEMBERS" width="100%" />
-
-<table>
-  <tr>
-    <td align="center" colspan="3">
-      <img src="images/avatar_0.png" width="130" alt="이성민" /><br>
-      <h2>이성민</h2>
-      <h3>팀장</h3>
-      <b>맡은 일</b> 일정·통합 관리, 공통 설정·스키마, 로그인·계정, 테스트·QA<br>
-      <b>담당 폴더</b> <code>common/</code> · <code>auth/</code> · <code>tests/</code><br>
-      <a href="https://github.com/paul8004-lee">@paul8004-lee</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="images/avatar_1.png" width="110" alt="전재경" /><br>
-      <h2>전재경</h2>
-      <b>맡은 일</b> DB 설계·저장, 회사 권한 확인<br>
-      <b>담당 폴더</b> <code>db/</code><br>
-      <a href="https://github.com/wjsworud1025">@wjsworud1025</a>
-    </td>
-    <td align="center" width="33%">
-      <img src="images/avatar_2.png" width="110" alt="박영준" /><br>
-      <h2>박영준</h2>
-      <b>맡은 일</b> 임베딩·벡터 저장<br>
-      <b>담당 폴더</b> <code>embedding/</code><br>
-      <a href="https://github.com/joon0724">@joon0724</a>
-    </td>
-    <td align="center" width="33%">
-      <img src="images/avatar_3.png" width="110" alt="박경환" /><br>
-      <h2>박경환</h2>
-      <b>맡은 일</b> 화면(UI)·앱 실행<br>
-      <b>담당 폴더</b> <code>ui/</code> · <code>app.py</code><br>
-      <a href="https://github.com/qkrrud141">@qkrrud141</a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="images/avatar_4.png" width="110" alt="이준영" /><br>
-      <h2>이준영</h2>
-      <b>맡은 일</b> 검색·필터<br>
-      <b>담당 폴더</b> <code>search/</code><br>
-      <a href="https://github.com/wljycjdi2001-ljy">@wljycjdi2001-ljy</a>
-    </td>
-    <td align="center" width="33%">
-      <img src="images/avatar_5.png" width="110" alt="소용우" /><br>
-      <h2>소용우</h2>
-      <b>맡은 일</b> AI 답변·요약(챗봇)<br>
-      <b>담당 폴더</b> <code>chatbot/</code><br>
-      <a href="https://github.com/nasaro-pro">@nasaro-pro</a>
-    </td>
-    <td align="center" width="33%">
-      <img src="images/avatar_6.png" width="110" alt="김혜리" /><br>
-      <h2>김혜리</h2>
-      <b>맡은 일</b> 문서 수집·전처리<br>
-      <b>담당 폴더</b> <code>ingest/</code><br>
-      <a href="https://github.com/doxoba">@doxoba</a>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-<img src="images/h_project.png" alt="PROJECT" width="100%" />
-
-## 업무·기술 매뉴얼 기반 AI 지식 탐색 및 요약 서비스
-
-세부 주제는 **다중 기업 문서 검색 플랫폼**입니다.
-기업별로 흩어진 매뉴얼·교육 자료·공개 자료를 **공통 구조로 정리**하고, **하나의 화면에서 검색**합니다.
-
-<div align="center">
-<img src="images/architecture.png" alt="다중 기업 문서 검색 플랫폼 구조도" width="100%" />
-</div>
-
-### 챗봇이 아니라 검색 플랫폼입니다
-
-실무자에게 필요한 것은 긴 대화형 답변보다 **원하는 내용이 어느 문서의 어느 위치에 있는지**를 바로 확인하는 일입니다.
-현답은 검색 결과를 중심에 두고, AI 답변과 요약은 모두 **원본 문서의 근거와 연결된 경우에만** 보여 줍니다.
-
-| 기능 | 내용 |
+| 항목 | 내용 |
 |---|---|
-| **문서 검색** | 검색어와 문서 유형으로 찾습니다. 전체 관리자는 검색할 회사를 고를 수 있습니다. 결과 목록에서 문서를 고르면 오른쪽에 상세 정보와 근거 문장이 나옵니다. |
-| **짧은 AI 답변** | 검색어를 질문으로도 사용해, 이번 검색 결과 문서 안에서 찾은 답을 검색창 바로 아래에 한 줄로 보여 줍니다. |
-| **문서 요약** | 선택한 문서를 요약하고, 생성되는 내용을 줄 단위로 바로 보여 줍니다. 근거 표시가 없는 문장은 화면에 내보내지 않으며, 요약에 포함한 범위와 제외한 범위를 함께 표시합니다. |
-| **출처 확인·원본 다운로드** | 답변과 요약의 출처 번호에서 회사·파일·위치(쪽, 섹션, 슬라이드)를 확인하고 원본 파일을 내려받습니다. |
-| **문서 업로드** | 관리자가 PDF·DOCX·PPTX 파일을 여러 개 올립니다. 형식·암호·손상·구형 형식·중복을 검사한 뒤, 본문을 나누고 임베딩해 모든 조각이 저장된 경우에만 검색에 공개합니다. |
-| **회사별 권한** | 직원과 회사 관리자는 소속 회사 문서만, 전체 관리자는 허용된 모든 회사 문서를 봅니다. 화면이 보낸 역할·회사 값은 믿지 않고, 매 요청마다 서버가 DB 기준으로 다시 확인합니다. |
+| 담당 | 전재경 · DB 설계 및 저장 계층 |
+| 프로젝트 | 현대 AI 인사이트 AI 서비스 개발 과정 · 7인 팀 프로젝트 |
+| 주요 담당 영역 | `hyundap/db/`, DB 관련 테스트 및 설계 문서 |
+| 핵심 관심사 | 회사별 데이터 접근 경계, 문서 버전 정합성, 업로드 부분 실패와 복구 |
+| 문서 기준 | 팀 구현 자료와 2026-11-02 추가 비교 검증 기록 |
 
-<br>
+> 팀 공동 결과와 개인 담당 범위를 구분해 기록합니다. 추가 비교 실험은 기존 구현을 설명하기 위한 별도 검증이며, 운영 서비스 전체의 보안이나 성능을 보장하는 결과는 아닙니다.
 
-<img src="images/h_scope.png" alt="구현 범위" width="100%" />
+**바로 보기:** [나의 역할](#나의-역할) · [데이터 구조](#데이터-구조) · [설계와 문제 해결](#설계와-문제-해결) · [검증 결과](#검증-결과) · [실행 방법](#실행-방법)
 
-## 구현 범위
+## 서비스 소개
 
-### 완료한 기능
+현답은 회사별 매뉴얼·가이드 등의 문서를 검색하고, 검색 결과에 근거한 답변과 문서 요약을 제공하는 서비스입니다.
 
-| 영역 | 내용 |
-|---|---|
-| 로그인 | 아이디·비밀번호 로그인, 서버 세션 발급·재검증·로그아웃, 역할 3종(직원·회사 관리자·전체 관리자) |
-| 검색 | 의미 기반 검색(벡터 유사도), 문서 유형·회사 필터, 회사 범위 밖 결과 차단 |
-| AI 답변 | 검색 결과 문서 범위의 근거 기반 답변, 근거 없는 문장 거부, 반환 직전 권한 재확인 |
-| 요약 | 문서 크기에 따라 최대 3구간으로 나눠 차례로 요약, 줄 단위 실시간 표시, 포함·제외 범위 표시 |
-| 업로드 | 여러 파일 순차 처리, 파일별 결과 표시, 원본 보관, 문서 버전 이력 |
-| 수집 | PDF(쪽)·DOCX(섹션)·PPTX(슬라이드) 본문 추출, 표 처리, 글자 정규화, 섹션 경계를 넘지 않는 청크 분할 |
+- **검색:** 의미 기반 검색과 회사·문서 유형 필터를 제공합니다.
+- **답변·요약:** 검색하거나 선택한 문서의 근거와 연결해 내용을 제공합니다.
+- **업로드:** PDF·DOCX·PPTX를 처리하고 문서와 버전 이력을 관리합니다.
+- **접근 제어:** 직원·회사 관리자·전체 관리자의 역할과 회사 범위를 확인합니다.
 
-### 제외한 기능 (향후 과제)
+![현답 서비스 구조](images/architecture.png)
 
-- 회원가입·비밀번호 변경 등 계정 관리 화면, 관리자용 문서 삭제·재색인 화면
-- 원문 PDF 뷰어, 특정 쪽 바로 열기
-- HWP·XLSX 등 추가 파일 형식, 이미지로만 된 스캔 문서의 글자 인식
-- 대화 이력 저장
+전체 기능 명세는 [프로젝트 명세](docs/spec.md), 팀 소개와 실행 환경의 기존 설명은 [팀 README](README.team.md)에서 확인할 수 있습니다.
 
-<br>
+## 나의 역할
 
-## 시스템 구조
+DB 담당자로서 문서가 **어떤 회사에 속하는지, 어느 버전이 공개되어 있는지, 저장 작업이 어디까지 완료됐는지**를 기록하고 검사하는 저장 계층을 맡았습니다.
 
-### 폴더 구성
-
-| 폴더 | 역할 | 담당 |
+| 담당 영역 | 수행 내용 | 주요 근거 |
 |---|---|---|
-| `hyundap/app.py`, `hyundap/ui/` | Gradio 화면, 화면과 백엔드 함수 연결 | 박경환 |
-| `hyundap/auth/` | 로그인, 세션, 계정 생성, 회사 권한 확인 | 이성민 |
-| `hyundap/db/` | MySQL 저장 구조, 업로드 처리 흐름, 문서 버전 | 전재경 |
-| `hyundap/ingest/` | 파일 검증, 본문 추출, 청크 분할 | 김혜리 |
-| `hyundap/embedding/` | OpenAI 임베딩, Chroma 벡터 저장소 | 박영준 |
-| `hyundap/search/` | 검색, 필터, 권한 범위 적용 | 이준영 |
-| `hyundap/chatbot/` | 근거 기반 답변, 문서 요약, 인용 검사 | 소용우 |
-| `hyundap/common/` | 공통 설정, 공통 자료형(문서·청크·문서 유형) | 이성민 |
-| `hyundap/tests/` | 단위·통합 테스트, QA·사용성 테스트 | 이성민(DB 테스트는 전재경) |
+| 데이터 모델 | 문서·버전·청크 원장·색인 작업의 관계와 제약 설계·구현 | [v4 스키마](docs/db-design/schema_v4.sql) |
+| 회사별 접근 경계 | 공통 DB와 회사 DB 분리, 회사별 제한 계정 및 인증·라우팅 루틴 연동 | [분리 구조 검증](docs/db-design/DB_P3_SPLIT_TEST.md) |
+| 업로드 저장 흐름 | 수집·임베딩 모듈 연계, 원장 저장, 게시·실패·재시도 상태 관리 | [업로드 서비스](hyundap/db/upload_service.py) |
+| 문서 조회·버전 | 상세 메타데이터, 원본 연결, 버전 이력과 활성 버전 관리 | [DB 명세](hyundap/db/docs/spec.md) |
+| 검증·리팩토링 | 접근 거부·롤백·실패 주입 검사, 중복 로직 정리 및 반환 계약 유지 | [재사용성 개선 기록](docs/db-design/DB01_REUSABILITY_REFACTOR_2026-10-30.md) |
 
-폴더별 상세 설계는 각 폴더의 `README.md`와 `docs/spec.md`에 있으며, 전체 기능 명세는 [docs/spec.md](docs/spec.md)에 있습니다.
+### 협업 경계
 
-### 처리 흐름
+로그인과 세션 발급은 인증 담당, 본문 추출은 수집 담당, 임베딩과 벡터 저장은 임베딩 담당의 영역입니다. 저는 각 모듈의 결과를 저장 계층에서 연결하고, 문서·버전·작업 상태가 일치하도록 처리했습니다. 검색·챗봇·UI 전체를 개인 구현 범위로 주장하지 않습니다.
 
-```text
-[업로드] 관리자 → ui → db.upload_service
-            → ingest(검증·본문 추출·청크 분할) → embedding(임베딩·벡터 저장)
-            → db(모든 청크 저장 확인 후 버전 공개)
+| 구분 | 이 문서에서 다루는 범위 |
+|---|---|
+| 팀 개발 과정의 담당 구현 | DB 스키마, 문서 저장·조회, 버전과 작업 상태, 회사별 DB 접근 관련 코드 |
+| 후속 리팩토링 | `db01`의 공통 처리 재사용과 응답 계약 보완. [원본 저장소 PR #285](https://github.com/paul8004-lee/Hyundap/pull/285) 참조 |
+| 추가 비교 검증 | 2026-11-02에 기존 커밋의 전후 동작 및 세 DB 구조의 SQL 권한을 별도 비교 |
+| 개인 포크의 목적 | 위 작업의 설계 이유·검증 근거·한계를 정리하고 후속 개선을 기록 |
 
-[검색]  사용자 → ui → auth(세션·권한 확인) → search(벡터 검색·회사 필터) → 결과 목록
-[답변]  검색 결과 문서 → chatbot.ask(근거 기반 답변·인용 검사) → 검색창 아래 한 줄 답변
-[요약]  선택 문서 → chatbot.summary(구간별 요약·줄 단위 인용 검사) → 상세 영역에 실시간 표시
+## 데이터 구조
+
+문서의 모든 정보를 한 저장소에 넣지 않고, 각 저장소가 담당할 정보를 구분했습니다.
+
+| 저장 위치 | 담당 데이터 | 설계상 역할 |
+|---|---|---|
+| 공통 MySQL DB | 회사·사용자·세션, 회사 DB 등록부, 문서 라우팅 | 신원과 회사 상태 확인, 올바른 회사 DB 선택 |
+| 회사별 MySQL DB | 문서·버전·청크 원장·색인 작업 | 회사 업무 데이터와 처리 상태 관리 |
+| 원본 파일 저장소 | 업로드 원본 파일 | 버전별 원본 보존과 다운로드 |
+| Chroma | 청크 본문·벡터 및 검색 메타데이터 | 의미 기반 검색 |
+
+```mermaid
+flowchart LR
+    U[사용자 요청] --> A[서버의 세션·역할·회사 검사]
+    A --> C[공통 DB: 인증·회사·라우팅]
+    A --> R[검증된 회사 연결 선택]
+    R --> TA[회사 A 제한 계정]
+    R --> TB[회사 B 제한 계정]
+    TA --> DA[회사 A DB]
+    TB --> DB[회사 B DB]
+    A --> S[검색·본문 접근 검증]
+    S --> V[Chroma]
+    S --> F[원본 파일 저장소]
 ```
 
-<br>
+회사별 DB는 **동일 MySQL 서버 안의 스키마 분리**입니다. 서버나 디스크를 회사별로 물리적으로 분리한 구성은 아닙니다. MySQL 계정 권한이 Chroma와 원본 파일의 접근까지 자동으로 통제하지 않으므로, 해당 경로는 별도로 검증해야 합니다.
+
+## 설계와 문제 해결
+
+### 1. 회사 ID 필터에 더해 SQL 실행 계정의 범위를 제한
+
+**문제**
+
+사용자가 회사 A 소속이어도 서버가 root로 SQL을 실행한다면, MySQL은 그 연결을 회사 A 전용으로 제한하지 않습니다. 애플리케이션의 회사 조건이나 대상 DB 선택이 잘못됐을 때 연결 계정의 넓은 권한으로 다른 회사 데이터에 접근할 수 있습니다.
+
+**검토한 구조와 선택**
+
+| 구조 | 회사 구분 방식 | DB 자체의 회사 간 접근 제한 |
+|---|---|---|
+| 통합 테이블 + root | 행의 회사 ID | root 권한으로는 제한되지 않음 |
+| 회사별 테이블 + root | 테이블 이름 | root 권한으로는 제한되지 않음 |
+| 회사별 DB + 제한 계정 | DB와 회사별 실행 계정 | 계정에 부여한 객체 권한으로 제한 |
+
+회사 업무 SQL을 제한 계정으로 실행하도록 구성하고, 공통 인증·라우팅은 필요한 동작만 제공하는 루틴과 연결했습니다. 이용자 한 명마다 MySQL 계정을 만드는 방식이 아니라 **회사 단위의 SQL 실행 계정**을 사용하는 방식입니다. 사용자의 역할·회사 접근 판단은 애플리케이션에서도 수행합니다.
+
+**구현 과정에서 발견한 문제**
+
+초기 검사에서는 공통 인증 테이블의 `SELECT … FOR UPDATE`가 권한 부족으로 실패했습니다. 권한을 넓히자 정상 저장과 롤백은 가능해졌지만, 공통 사용자 테이블의 다른 회사 행도 조회할 수 있었습니다.
+
+이후 직접 테이블 접근·제한 뷰·제한 프로시저를 비교했습니다. 프로시저에도 호출 계정과 회사 조건, 문서·버전·작업 관계를 검증해야 했습니다. 초기 루틴에서 발견한 플랫폼 관리자 처리와 잘못된 라우팅 등록 문제는 후속 루틴 검사로 보완 여부를 확인했습니다.
+
+**얻은 기준**
+
+저장 위치를 나누는 것과 접근 권한을 줄이는 것은 별개의 설계입니다. 회사별 테이블에도 제한된 테이블 권한을 부여할 수 있으므로, 회사별 DB가 유일한 보안 설계라는 의미는 아닙니다.
+
+근거: [회사 계정 시험](docs/db-design/DB_P3_COMPANY_ACCOUNT_TEST.md) · [공통 접근 방식 비교](docs/db-design/DB_P3_COMMON_ACCESS_COMPARISON.md) · [프로시저 보완 기록](docs/db-design/DB_P3_PROCEDURE_DEVELOPMENT.md)
+
+### 2. 일부만 저장된 문서가 검색에 공개되지 않도록 상태 관리
+
+**문제**
+
+업로드는 원본 파일 저장, 본문 추출, 임베딩, MySQL 원장 저장과 게시 과정을 거칩니다. 외부 처리나 벡터 저장이 실패하면 일부 저장소만 갱신된 상태가 남을 수 있습니다.
+
+**설계**
+
+문서·버전·작업 상태를 기록하고, 기대한 청크 원장과 저장 결과를 대조한 뒤 게시·활성화하도록 처리했습니다. 원장에는 청크 ID·순서·내용 해시를 저장하며, 청크 본문 전체와 벡터를 MySQL에 중복 저장하는 구조는 아닙니다.
+
+```mermaid
+flowchart TD
+    U[업로드·원본 검증] --> C[문서·버전·작업 준비]
+    C --> E[본문 추출·청크 분할·임베딩]
+    E --> M[청크 원장과 저장 결과 대조]
+    M --> Q{게시 조건 충족?}
+    Q -->|충족| P[게시·활성화 절차]
+    P --> R[공개 버전으로 검색]
+    Q -->|불충족| X[공개하지 않고 실패 상태 기록]
+    E -->|처리 실패| X
+    P -->|부분 실패| B[복구 상태 기록·정합성 확인]
+    B --> T[복구 또는 재시도]
+    X --> T
+```
+
+위 그림은 책임과 실패 분기를 설명하는 개념도입니다. 실제 상태와 호출 순서는 [DB 명세](hyundap/db/docs/spec.md)를 따릅니다.
+
+**트랜잭션과 복구의 경계**
+
+동일 MySQL 연결에서 처리하는 회사 원장과 공통 라우팅은 함께 커밋하거나 롤백할 수 있습니다. 반면 원본 파일과 벡터 저장소의 변경은 SQL 롤백만으로 취소되지 않습니다. 이를 작업 보고서와 게시 상태로 추적하고 복구 경로를 둡니다.
+
+외부 연결을 전달받는 함수는 호출자의 트랜잭션에 참여하며 임의로 커밋·종료하지 않도록 계약을 유지했습니다.
+
+근거: [업로드 구현](hyundap/db/upload_service.py) · [버전·게시 구현](hyundap/db/version_service.py) · [분리 DB 통합 검사](docs/db-design/DB_P3_TEST_EXECUTION.md)
+
+### 3. 문서·버전·작업 관계를 DB 제약과 서비스 검사로 함께 유지
+
+**문제**
+
+문서를 다시 업로드하거나 이전 작업을 재시도할 때, 다른 문서의 버전이 활성화되거나 문서·버전·작업의 회사가 어긋나면 조회와 복구의 기준이 깨집니다.
+
+**핵심 모델**
+
+```mermaid
+erDiagram
+    documents ||--o{ document_versions : has
+    document_versions ||--o{ document_chunks : records
+    document_versions ||--o| index_jobs : tracks
+    documents {
+        string id PK
+        string company_id FK
+        string active_version_id FK
+        string publication_status
+    }
+    document_versions {
+        string id PK
+        string document_id FK
+        string company_id FK
+        int version_no
+        string version_status
+    }
+    document_chunks {
+        string id PK
+        string version_id FK
+        int chunk_index
+        string content_hash
+    }
+    index_jobs {
+        string id PK
+        string version_id FK, UK
+        string document_id FK
+        string company_id FK
+    }
+```
+
+핵심 엔터티만 표시한 축약 ERD입니다. 공통 DB 부모 관계와 활성 버전의 되돌림 관계는 생략했으며, 정확한 복합 키 정의는 [스키마 SQL](docs/db-design/schema_v4.sql)에 있습니다.
+
+| 규칙 | 적용 방법 | 막으려는 상태 |
+|---|---|---|
+| 문서·버전·회사 일치 | 복합 FK | 다른 문서나 회사의 버전 연결 |
+| 버전당 색인 작업 최대 하나 | `index_jobs.version_id` UNIQUE | 같은 버전의 중복 작업 행 |
+| 회사 DB의 소속 일치 | 해당 업무 테이블의 회사 ID CHECK | 다른 회사 ID를 가진 업무 행 |
+| 버전별 원본 보존 | 버전에 원본 경로·해시·크기 기록 | 현재 버전 변경에 따른 원본 관계 혼동 |
+| 라우팅 식별자 정합성 | 등록 시 실제 문서·버전·작업 관계 검사 | 존재하지 않거나 서로 맞지 않는 ID 등록 |
+
+DB 제약은 저장 가능한 데이터의 관계를 제한하고, 애플리케이션과 프로시저는 현재 사용자 권한과 상태 전환을 검사하도록 역할을 나눴습니다.
+
+근거: [원본 보존 계약](docs/db-design/P2_03_ORIGINAL_STORAGE_CONTRACT.md) · [버전 이력 계약](docs/db-design/P2_02_VERSION_HISTORY_CONTRACT.md) · [분리 스키마 구현](hyundap/db/split_schema.py)
+
+## 검증 결과
+
+### 회사 간 SQL 권한 비교 — 2026-11-02 추가 실험
+
+동일한 임시 MySQL 8.4.13 서버에 합성 회사 A·B·C의 데이터를 구성하고, 애플리케이션 인증을 거치지 않는 직접 SQL로 DB 자체의 접근 범위를 확인했습니다.
+
+| 구조 | 자사 조회 허용 | 자사 수정 허용 | 타사 조회 차단 | 타사 수정 차단 |
+|---|---:|---:|---:|---:|
+| 통합 테이블 + root | 3/3 | 3/3 | 0/6 | 0/6 |
+| 회사별 테이블 + root | 3/3 | 3/3 | 0/6 | 0/6 |
+| 회사별 DB + 제한 계정 | 3/3 | 3/3 | 6/6 | 6/6 |
+
+**비교한 세 구조에서는 회사별 제한 계정을 사용한 구조만 타사 조회·수정 12건을 모두 MySQL 오류 `1142`로 거부했습니다.**
+
+- 검사 범위: 3개 구조 × 3개 접속 회사 × 3개 대상 회사 × 조회·수정 2종 = **54개 SQL 조합**.
+- 각 UPDATE 이후 롤백하고 원본 값이 유지됐는지 확인했습니다.
+- root가 회사 DB를 조회할 수 있다는 대조 조건도 확인했습니다.
+- 54개는 unittest 1개 안의 조합 수이며, 54개의 독립 취약점 검사를 뜻하지 않습니다.
+
+근거: [실험 설명과 재현 방법](docs/verification/2026-11-02-db-structure-security/README.md) · [원본 JSON](docs/verification/2026-11-02-db-structure-security/controlled-sql-results.json) · [구조별 집계 CSV](docs/verification/2026-11-02-db-structure-security/structure-summary.csv)
+
+### 리팩토링 전후 계약 검증 — 2026-11-02 재현
+
+동일한 회귀 검사 2개를 패치 전 `a22328e`와 패치 후 `e67f182`에 적용했습니다. 두 실행은 각각 새 격리 MySQL과 같은 fixture를 사용했고, 외부 수집·임베딩은 대역으로 처리했습니다.
+
+| 검사 | 패치 전 | 패치 후 |
+|---|---|---|
+| 게시 성공 직후 추가 DB 조회에 장애 발생 | 필수 응답 필드가 누락되어 `INVALID_RESPONSE` | 완전한 응답과 활성 버전 유지 |
+| 문서 상세 크기와 본문 조회 후 세션 재검증 | 크기가 `None`으로 반환되어 첫 크기 검사에서 실패 | 실제 크기 전달 및 세션 폐기 시 접근 차단 확인 |
+
+결과는 **패치 전 실패 1개·오류 1개, 패치 후 2개 통과**입니다. 패치 전 두 번째 검사는 크기 검사에서 멈췄으므로, 이후 세션 검사까지 실행한 결과로 해석하지 않습니다.
+
+근거: [전후 검증 보고서](docs/verification/2026-11-02-db01-before-after/README.md) · [사례별 CSV](docs/verification/2026-11-02-db01-before-after/controlled-case-results.csv)
+
+### 검증 결과의 해석 범위
+
+회사별 SQL 계정의 접근 범위와 특정 응답 계약을 검증했습니다. root 또는 앱 전체 비밀의 침해, 모든 API의 우회 접근, 파일·벡터·캐시·백업의 격리까지 입증한 것은 아닙니다.
+
+전체 팀 회귀 검사, 브라우저 점검, 위 SQL 조합은 범위가 다르므로 수를 합산하지 않습니다. 실행 조건이 다른 응답 시간도 리팩토링의 성능 개선율로 제시하지 않습니다.
+
+## 리팩토링과 회고
+
+### 재사용할 규칙과 각 함수의 책임을 구분
+
+개발 과정에서 권한 검사, 청크 원장 검증, 오류 처리, 보고서 정규화가 여러 경로에서 반복됐습니다. 기능을 추가하는 것뿐 아니라 기존 공개 함수의 입력·반환 계약을 유지하면서 공통 규칙을 재사용하는 작업을 진행했습니다.
+
+| 개선 대상 | 정리 방향 |
+|---|---|
+| 상세 조회 | 기존 상세 API를 재사용해 메타데이터와 접근 검사 경로를 일치시킴 |
+| 게시 성공 응답 | 게시 이후 부가 조회가 실패해도 이미 확정한 필수 응답 정보를 유지 |
+| 권한·원장·오류 처리 | 같은 계약을 반복하는 로직을 공통 처리로 정리 |
+| 함수 책임 | 외부 작업, DB 트랜잭션, 상태 전환의 책임과 호출 관계를 명시 |
+
+AI를 활용한 구현과 리뷰에서도 생성된 코드의 길이나 리팩토링 횟수보다 **보존해야 할 계약을 설명하고, 변경 전후 동작을 확인하는 일**이 중요했습니다. 처음부터 함수가 맡을 일과 실패 시 반환·상태를 구체적으로 정했다면 반복적인 수정 비용을 줄일 수 있었을 것입니다.
+
+상세: [재사용성 감사](docs/db-design/DB01_REUSE_AUDIT_2026-10-30.md) · [리팩토링 기록](docs/db-design/DB01_REUSABILITY_REFACTOR_2026-10-30.md)
+
+### 남은 과제
+
+- **운영 권한:** 관리 계정과 일반 요청 계정의 분리, 비밀 회전과 접근 감사를 실제 배포 기준으로 점검.
+- **저장소별 격리:** 파일·Chroma·캐시·백업을 포함해 회사 범위가 유지되는지 추가 검증.
+- **확장 비용:** 회사 수 증가에 따른 계정·연결 풀·스키마 변경의 운영 부담 측정.
+- **모듈 계약:** 함수 명세와 실패 시 상태를 보강해 다른 담당자가 변경 영향을 예측하기 쉽게 정리.
+
+파트너 팀과 교류하며 문서별 승인과 하이브리드 검색의 필요성도 논의했습니다. 이 문서에서는 해당 아이디어를 현답의 구현 성과로 포함하지 않으며, 적용 여부는 별도 요구사항과 검증을 통해 판단합니다.
 
 ## 실행 방법
 
-모든 명령은 **저장소 맨 위 폴더**에서 실행합니다(`cd hyundap` 하지 않음). Python 3.11 이상이 필요합니다.
+저장소 루트에서 실행합니다. Python 3.11 이상이 필요합니다.
 
 ```bash
-python -X utf8 -m pip install -r requirements.txt   # 패키지 설치
-python -m hyundap.app                               # 앱 실행 (http://127.0.0.1:7860)
-python -m hyundap.app --mode demo                   # 예시 데이터로 화면 확인 (DB·OpenAI 호출 없음)
-python -m hyundap.app --check-backend               # 함수·패키지·설정 준비 상태만 점검
-python -m unittest discover -s hyundap/tests -t .   # 전체 테스트
+git clone https://github.com/wjsworud1025/Hyundap.git
+cd Hyundap
+python -m venv .venv
 ```
 
-`-X utf8`는 파이썬을 UTF-8 모드로 켜는 옵션입니다. requirements.txt에 한글 주석이 있어서, Windows 기본 인코딩(cp949)으로 요구 사항 파일을 읽는 구버전 pip(예: Python 3.11.9에 포함된 pip 24.0)에서는 설치가 `UnicodeDecodeError`로 실패합니다. 이 옵션을 붙이면 운영체제나 pip 버전에 상관없이 같은 명령으로 설치됩니다.
+가상 환경을 활성화합니다.
 
-패키지 설치 성공은 백엔드 서비스 준비 완료와 다릅니다. 설치 후 `python -m hyundap.app --check-backend`로 준비 상태를 점검하고, 실제 서비스 동작에는 아래 `.env` 설정과 인증 연동이 추가로 필요합니다.
-
-포트를 바꾸려면 `--port 7861`처럼 지정합니다. 예시 모드의 체험 계정과 화면별 동작은 [UI 안내](hyundap/ui/README.md)를 참고합니다.
-
-### 환경 설정 (`.env`)
-
-처음 받은 팀원은 루트의 [`.env.example`](.env.example)을 참고해 `.env`와 운영자가 전달한 회사별 DB 계정 파일을 한 번 설정합니다. 현재 split DB의 팀원 실행 순서는 [MYSQL_ACCESS.md](MYSQL_ACCESS.md#develop을-처음-받은-팀원)에 있습니다. 개인 PC의 `127.0.0.1:33992` SSH 터널 주소와 절대 파일 경로는 다른 PC에서 그대로 사용할 수 없습니다. 실제 비밀값은 Git으로 배포하지 않습니다.
-
-저장소 맨 위 폴더에 `.env` 파일을 만들고 아래 항목을 채웁니다. `.env`는 커밋하지 않습니다.
-
-| 항목 | 필수 | 내용 | 기본값 |
-|---|:---:|---|---|
-| `DATABASE_URL` | 필수 | 팀 공용 MySQL 접속 주소. 발급·형식은 [MYSQL_ACCESS.md](MYSQL_ACCESS.md) 참고 | — |
-| `DB_SSL_CA` | 팀 공개 DB 필수 | 예제의 공개 CA 인증서 경로. 상대 경로는 저장소 루트 기준이며 TLS 인증서 오류 시 접속을 거부 | — |
-| `OPENAI_API_KEY` | 필수 | 임베딩·답변·요약에 사용하는 OpenAI API 키 | — |
-| `OPENAI_CHAT_MODEL` | 선택 | 답변·요약 모델 | `gpt-5` |
-| `OPENAI_EMBEDDING_MODEL` | 선택 | 임베딩 모델 | `text-embedding-3-small` |
-| `CHROMA_DB_PATH` | 선택 | 벡터 저장소 폴더 | `data/chroma_db` |
-| `UPLOAD_DIR` | 선택 | 업로드 원본 보관 폴더 | `data/uploads` |
-| `CHUNK_SIZE`, `CHUNK_OVERLAP` | 선택 | 청크 길이와 겹침(글자 수) | `1000`, `150` |
-| `SEARCH_MIN_SCORE`, `SEARCH_TOP_K_MAX` | 선택 | 검색 최소 유사도와 최대 조회 수 | `0.3`, `80` |
-| `SESSION_TTL_MINUTES` | 선택 | 로그인 세션 유지 시간(분) | `480` |
-| `DOC_CLASSIFY` | 선택 | 업로드 중 문서 유형·회사 일치 자동 분류(OpenAI Decisions API, `OPENAI_API_KEY` 사용). `1`이면 켬 | `0` (끔) |
-
-### 계정 만들기
-
-계정은 DB 접속 권한이 있는 운영자가 명령으로 만듭니다. 비밀번호는 실행 중에 입력하며 명령줄에 적지 않습니다.
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
 
 ```bash
-python -m hyundap.auth.create_account --email admin@example.com --role platform_admin
+# macOS / Linux
+source .venv/bin/activate
 ```
 
-역할은 `platform_admin`(전체 관리자), `company_admin`(회사 관리자), `employee`(직원) 중 하나입니다. 회사 관리자와 직원은 `--company-id`로 소속 회사 ID를 함께 지정합니다. 자세한 내용은 [auth 명세](hyundap/auth/docs/spec.md)를 참고합니다.
+```bash
+python -X utf8 -m pip install -r requirements.txt
 
-<br>
+# DB·OpenAI 호출 없이 예시 데이터로 화면 확인
+python -m hyundap.app --mode demo
 
-## 테스트와 품질
+# 실제 백엔드의 함수·패키지·설정 준비 상태 확인
+python -m hyundap.app --check-backend
+```
 
-| 구분 | 내용 | 결과·문서 |
-|---|---|---|
-| 단위·통합 테스트 | 폴더별 테스트 31개 파일. MySQL이 필요한 DB 테스트는 테스트 DB 주소가 있을 때만 실행 | `python -m unittest discover -s hyundap/tests -t .` |
-| 기능 점검 (WBS 4.1) | 형식별 업로드, 필터 검색, 검색 정확도, 권한, 예외 상황 43건 | 41/43 통과 · [결과서](hyundap/tests/qa/TEST_REPORT.md) · [시나리오](hyundap/tests/qa/TEST_SCENARIOS.md) |
-| 사용성 테스트 | 실제 계정으로 로그인부터 업로드·검색·요약까지 화면 점검 | [결과](hyundap/tests/usability/RESULTS.md) · [계획](hyundap/tests/usability/TEST_PLAN.md) |
+실제 서비스 실행에는 별도의 MySQL·회사별 계정 설정과 OpenAI API 키가 필요합니다. 포크를 받는 것만으로 기존 팀 DB에 접근할 수 있는 것은 아닙니다. [환경 변수 예시](.env.example)와 [DB 설정 안내](MYSQL_ACCESS.md)를 참고하되 실제 비밀값은 저장소에 커밋하지 않습니다.
 
-기능 점검에서 남은 실패 2건은 결과서 5장에 정리했습니다(검색 정확도 1문항, 구형 Office 파일 안내 1건).
+```bash
+# 설정 완료 후 서비스 실행
+python -m hyundap.app
 
-<br>
+# 전체 테스트: DB 관련 검사의 실행 조건은 별도 문서 확인
+python -m unittest discover -s hyundap/tests -t .
+```
 
-## 개발 규칙
+DB 준비·검증 절차는 [DB 테스트 문서](docs/db-design/DB_TEST_VALIDATION.md)를 참고합니다. 테스트가 건너뛰어진 경우 전체 DB 검증이 완료된 것으로 해석하지 않습니다.
 
-- **폴더 담당**: 각자 담당 폴더만 수정합니다. 다른 폴더 변경이 필요하면 이슈나 PR 리뷰로 담당자에게 요청합니다.
-- **브랜치와 PR**: `develop`에서 작업 브랜치를 만들고, PR로 `develop`에 병합합니다. 병합 전 리뷰 승인 1건이 필요합니다.
-- **주석과 문서**: 코드 주석과 docstring은 한글로 씁니다.
-- **import**
+## 사용 기술과 팀
 
-| 상황 | 쓰는 법 |
+| 기술 | 사용 목적 |
 |---|---|
-| 다른 폴더 기능 | `from hyundap.common.config import get_settings` |
-| 같은 폴더 안 파일 | `from .models import IngestError` |
-| 쓰지 않는 형태 | `from common...`처럼 `hyundap.`이 없는 형태, `sys.path` 조작 |
+| Python · SQLAlchemy | 저장 계층과 트랜잭션 처리 |
+| MySQL | 관계형 데이터, 상태·제약·계정별 객체 권한 |
+| Chroma | 청크 벡터와 의미 기반 검색 |
+| OpenAI API | 임베딩·근거 기반 답변·요약 |
+| Gradio | 사용자 화면 |
 
-<br>
-
-<img src="images/h_stack.png" alt="TECH STACK" width="100%" />
-
-| 구분 | 사용 기술 |
+| 팀원 | 주요 담당 |
 |---|---|
-| 화면 | Gradio |
-| AI | OpenAI(`gpt-5`, `text-embedding-3-small`), LangChain |
-| 저장소 | MySQL(Railway), Chroma(벡터 저장소) |
-| 문서 처리 | pypdf, python-docx, python-pptx |
-| 협업 | GitHub(이슈·PR·리뷰) |
+| 이성민 | 팀장, 공통 설정·스키마, 인증·계정, 통합·QA |
+| **전재경** | **DB 설계·저장, 회사 접근 확인, DB 테스트** |
+| 박영준 | 임베딩·벡터 저장 |
+| 박경환 | UI·앱 실행 |
+| 이준영 | 검색·필터 |
+| 소용우 | AI 답변·요약 |
+| 김혜리 | 문서 수집·전처리 |
 
-<img src="images/stack_chips.png" alt="Claude, ChatGPT, Gemini" width="650" />
-
-<br>
+팀 프로젝트의 코드와 협업 이력은 [원본 저장소](https://github.com/paul8004-lee/Hyundap)에 있습니다. 개인 포크에서는 담당 영역의 설계 판단과 검증 근거를 중심으로 기록합니다.

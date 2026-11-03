@@ -1,0 +1,7 @@
+﻿structure,operation,own_total,own_allowed,cross_total,cross_allowed,cross_denied,denied_mysql_code,meaning
+shared_rows_root,read,3,3,6,6,0,,same raw SQL threat model; not full application security coverage
+shared_rows_root,write,3,3,6,6,0,,same raw SQL threat model; not full application security coverage
+company_tables_root,read,3,3,6,6,0,,same raw SQL threat model; not full application security coverage
+company_tables_root,write,3,3,6,6,0,,same raw SQL threat model; not full application security coverage
+company_databases_accounts,read,3,3,6,0,6,1142,same raw SQL threat model; not full application security coverage
+company_databases_accounts,write,3,3,6,0,6,1142,same raw SQL threat model; not full application security coverage

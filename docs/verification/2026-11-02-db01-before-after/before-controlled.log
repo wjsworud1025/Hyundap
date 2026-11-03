@@ -1,0 +1,27 @@
+EF
+======================================================================
+ERROR: test_published_success_does_not_depend_on_post_publish_reads (hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_published_success_does_not_depend_on_post_publish_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\Hyundap\data\db01-comparison-20261102\before\hyundap\tests\test_upload_workflow.py", line 235, in test_published_success_does_not_depend_on_post_publish_reads
+    self.assertEqual(_classification_fields(result, required=True)['classify_status'], 'failed')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\Hyundap\data\db01-comparison-20261102\before\hyundap\ui\backend_documents.py", line 153, in _classification_fields
+    invalid()
+  File "C:\Users\user\Desktop\Hyundap\data\db01-comparison-20261102\before\hyundap\ui\backend_documents.py", line 150, in invalid
+    raise UIServiceError("INVALID_RESPONSE", "업로드의 문서 유형 결과를 확인할 수 없습니다. 처리 결과를 확인해 주세요.")
+hyundap.ui.services.UIServiceError: 업로드의 문서 유형 결과를 확인할 수 없습니다. 처리 결과를 확인해 주세요.
+
+======================================================================
+FAIL: test_p2_existing_ui_adapter_reads_real_database_and_rechecks_session (hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_p2_existing_ui_adapter_reads_real_database_and_rechecks_session)
+UI 상세 어댑터는 실제 DB/auth를 쓰고 본문만 대역으로 제공한다.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\Hyundap\data\db01-comparison-20261102\before\hyundap\tests\test_upload_workflow.py", line 359, in test_p2_existing_ui_adapter_reads_real_database_and_rechecks_session
+    self.assertEqual(detail['size_bytes'], self.source.stat().st_size)
+AssertionError: None != 50
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.787s
+
+FAILED (failures=1, errors=1)

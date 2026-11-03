@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "before",
+    "commit": "a22328e910f8101cb1c4dd2f9f3d44bb7f9e0077",
+    "exit_code": 1,
+    "log": "before-controlled.log",
+    "tests": [
+      "hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_published_success_does_not_depend_on_post_publish_reads",
+      "hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_p2_existing_ui_adapter_reads_real_database_and_rechecks_session"
+    ],
+    "tests_run": 2,
+    "seconds": 0.787,
+    "passed": 0,
+    "failures": 1,
+    "errors": 1,
+    "skipped": 0,
+    "test_source_commit": "e67f182",
+    "external_api_calls": false
+  },
+  {
+    "phase": "after",
+    "commit": "e67f182743334e28778aac546666b9959915b6ee",
+    "exit_code": 0,
+    "log": "after-controlled.log",
+    "tests": [
+      "hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_published_success_does_not_depend_on_post_publish_reads",
+      "hyundap.tests.test_upload_workflow.UploadWorkflowTests.test_p2_existing_ui_adapter_reads_real_database_and_rechecks_session"
+    ],
+    "tests_run": 2,
+    "seconds": 0.661,
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "test_source_commit": "e67f182",
+    "external_api_calls": false
+  }
+]
