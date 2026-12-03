@@ -1,4 +1,8 @@
-# 현답 — 다중 기업 문서 검색 플랫폼
+# 2-4 현답의 DB 설계
+
+**7인 팀에서 맡은 일은 DB 설계와 저장 계층입니다.** 문서 업로드 도중 벡터 저장이나 DB 기록이 실패하면 어떤 버전을 검색에 공개해야 할까요? 문서·버전·작업 상태를 기록하고, 저장된 청크를 기대한 목록과 대조한 뒤 게시 여부를 결정합니다. [업로드 구현](hyundap/db/upload_service.py) · [통합 검사 기록](docs/db-design/DB_P3_TEST_EXECUTION.md)
+
+팀 개발 이후에는 저장 계층의 리팩토링 전후를 같은 조건에서 비교했습니다. 두 검사에서 패치 전에는 실패 1건과 오류 1건이 발생했고, 패치 후에는 두 검사 모두 통과했습니다. [팀 원본 PR](https://github.com/paul8004-lee/Hyundap/pull/285) · [비교 조건과 결과](docs/verification/2026-11-02-db01-before-after/README.md)
 
 기업별 업무 문서를 업로드하고, 접근 가능한 문서를 검색해 근거 기반 답변과 요약을 제공하는 팀 프로젝트입니다.
 
@@ -329,3 +333,7 @@ DB 준비·검증 절차는 [DB 테스트 문서](docs/db-design/DB_TEST_VALIDAT
 | 김혜리 | 문서 수집·전처리 |
 
 팀 프로젝트의 코드와 협업 이력은 [원본 저장소](https://github.com/paul8004-lee/Hyundap)에 있습니다. 개인 포크에서는 담당 영역의 설계 판단과 검증 근거를 중심으로 기록합니다.
+
+---
+
+[← 2-3 Astara DB Studio](https://github.com/wjsworud1025/myslq_study_tool) · [전체 학습 경로](https://github.com/wjsworud1025/wjsworud1025#학습-경로)
